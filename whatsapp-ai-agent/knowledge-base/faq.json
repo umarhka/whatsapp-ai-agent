@@ -1,0 +1,80 @@
+{
+  "faq": [
+    {
+      "id": "FAQ001",
+      "question": "Bagaimana cara memesan produk?",
+      "answer": "Anda bisa memesan dengan cara:\n1. Chat langsung di WhatsApp ini\n2. Sebutkan nama produk dan jumlah yang diinginkan\n3. Kami akan kirimkan detail harga dan ongkir\n4. Lakukan pembayaran sesuai instruksi\n5. Barang akan dikirim setelah pembayaran dikonfirmasi",
+      "keywords": ["pesan", "order", "beli", "cara", "bagaimana"]
+    },
+    {
+      "id": "FAQ002",
+      "question": "Apa saja metode pembayaran yang tersedia?",
+      "answer": "Kami menerima pembayaran melalui:\n• Transfer Bank (BCA, Mandiri, BRI, BNI)\n• E-wallet (GoPay, OVO, DANA, ShopeePay)\n• COD (Cash on Delivery) untuk area Jakarta\n\nSemua pembayaran aman dan terpercaya!",
+      "keywords": ["bayar", "pembayaran", "transfer", "ewallet", "cod", "cash"]
+    },
+    {
+      "id": "FAQ003",
+      "question": "Berapa lama waktu pengiriman?",
+      "answer": "Estimasi waktu pengiriman:\n• Jakarta & sekitarnya: 1-2 hari kerja\n• Luar Jakarta (Pulau Jawa): 2-4 hari kerja\n• Luar Pulau Jawa: 3-7 hari kerja\n\nPengiriman menggunakan JNE, J&T, atau SiCepat sesuai pilihan Anda.",
+      "keywords": ["kirim", "pengiriman", "ongkir", "berapa lama", "estimasi", "waktu"]
+    },
+    {
+      "id": "FAQ004",
+      "question": "Apakah ada garansi untuk produk?",
+      "answer": "Ya, kami memberikan garansi:\n• Garansi kualitas 7 hari (barang rusak/cacat)\n• Garansi uang kembali jika barang tidak sesuai deskripsi\n• Untuk elektronik: garansi resmi dari distributor\n\nSyarat dan ketentuan berlaku.",
+      "keywords": ["garansi", "jaminan", "rusak", "cacat", "uang kembali", "return"]
+    },
+    {
+      "id": "FAQ005",
+      "question": "Bagaimana cara cek stok produk?",
+      "answer": "Untuk mengecek stok produk:\n1. Sebutkan nama produk yang diinginkan\n2. Kami akan informasikan ketersediaan real-time\n3. Jika stok habis, kami akan beri tahu estimasi restock\n\nStok selalu update setiap hari!",
+      "keywords": ["stok", "tersedia", "habis", "cek", "ketersediaan"]
+    },
+    {
+      "id": "FAQ006",
+      "question": "Apakah bisa grosir atau beli dalam jumlah banyak?",
+      "answer": "Tentu saja! Kami melayani pembelian grosir dengan keuntungan:\n• Harga khusus untuk pembelian minimal 10 pcs\n• Diskon bertingkat sesuai jumlah pembelian\n• Gratis ongkir untuk pembelian di atas Rp 500.000\n\nHubungi CS kami untuk penawaran khusus!",
+      "keywords": ["grosir", "banyak", "jumlah", "diskon", "wholesale", "bulk"]
+    }
+  ],
+  "common_responses": {
+    "greeting": [
+      "Halo! Selamat datang di Toko Serbaguna 😊\nAda yang bisa saya bantu hari ini?",
+      "Hi! Terima kasih sudah menghubungi kami.\nSilakan tanya produk apa yang Anda cari!",
+      "Selamat datang! Saya siap membantu Anda menemukan produk yang tepat 🛍️"
+    ],
+    "thanks": [
+      "Sama-sama! Senang bisa membantu Anda 😊",
+      "Terima kasih sudah berbelanja dengan kami!",
+      "You're welcome! Jangan ragu untuk bertanya lagi ya!"
+    ],
+    "goodbye": [
+      "Terima kasih sudah menghubungi kami! Sampai jumpa 👋",
+      "Semoga harinya menyenangkan! Jangan lupa kembali lagi ya 😊",
+      "Bye! Kapan-kapan chat lagi kalau butuh apa-apa!"
+    ],
+    "not_understand": [
+      "Maaf, saya kurang memahami pertanyaan Anda. Bisa dijelaskan lebih detail?",
+      "Hmm, saya tidak yakin dengan maksud Anda. Mungkin bisa diulang dengan kata lain?",
+      "Saya masih belajar nih 😅 Bisa bantu jelaskan lagi pertanyaannya?"
+    ],
+    "out_of_stock": [
+      "Maaf, produk yang Anda cari sedang habis stok 😔\nTapi kami akan restock dalam 3-5 hari kerja!",
+      "Stok sedang kosong nih, tapi bisa pre-order dengan DP 50%.\nMinat?",
+      "Waduh habis! Tapi ada produk serupa yang mungkin Anda suka. Mau saya rekomendasikan?"
+    ]
+  },
+  "escalation_triggers": [
+    "bicara dengan manusia",
+    "customer service",
+    "komplain",
+    "tidak puas",
+    "marah",
+    "kecewa",
+    "human",
+    "cs",
+    "admin",
+    "pemilik toko",
+    "bos"
+  ]
+}

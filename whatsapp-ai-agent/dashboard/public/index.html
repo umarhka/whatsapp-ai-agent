@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp AI Agent Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-robot"></i>
+            <span>AI Agent</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="chat">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </a>
+            <a href="#" class="nav-item" data-page="orders">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Orders</span>
+            </a>
+            <a href="#" class="nav-item" data-page="agents">
+                <i class="fas fa-robot"></i>
+                <span>AI Agents</span>
+            </a>
+            <a href="#" class="nav-item" data-page="knowledge">
+                <i class="fas fa-database"></i>
+                <span>Knowledge</span>
+            </a>
+            <a href="#" class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="refresh-btn">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="conversations-today">0</h3>
+                        <p>Conversations Today</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="messages-today">0</h3>
+                        <p>Messages Today</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pending-orders">0</h3>
+                        <p>Pending Orders</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="active-conversations">0</h3>
+                        <p>Active Chats</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Conversations</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recent-conversations">
+                            <div class="loading">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="showPage('agents')">
+                                <i class="fas fa-robot"></i>
+                                Create AI Agent
+                            </button>
+                            <button class="action-btn" onclick="showPage('knowledge')">
+                                <i class="fas fa-database"></i>
+                                Update Knowledge
+                            </button>
+                            <button class="action-btn" onclick="showPage('chat')">
+                                <i class="fas fa-comments"></i>
+                                View Chats
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Page -->
+        <div id="chat-page" class="page">
+            <div class="chat-layout">
+                <div class="chat-sidebar">
+                    <div class="chat-search">
+                        <input type="text" placeholder="Search conversations..." id="chat-search">
+                    </div>
+                    <div id="conversations-list">
+                        <div class="loading">Loading conversations...</div>
+                    </div>
+                </div>
+                
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <div class="chat-info">
+                            <h3 id="chat-customer-name">Select a conversation</h3>
+                            <p id="chat-customer-phone"></p>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn btn-sm" id="handoff-btn">
+                                <i class="fas fa-user"></i>
+                                Take Over
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="empty-state">
+                            <i class="fas fa-comments"></i>
+                            <p>Select a conversation to start chatting</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type your message..." id="message-input">
+                        <button class="btn btn-primary" id="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Page -->
+        <div id="orders-page" class="page">
+            <div class="page-header">
+                <h2>Orders Management</h2>
+                <button class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    New Order
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table">
+                                <tr>
+                                    <td colspan="8" class="loading">Loading orders...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Agents Page -->
+        <div id="agents-page" class="page">
+            <div class="page-header">
+                <h2>AI Agents</h2>
+                <button class="btn btn-primary" id="create-agent-btn">
+                    <i class="fas fa-plus"></i>
+                    Create Agent
+                </button>
+            </div>
+            
+            <div id="agents-grid" class="agents-grid">
+                <div class="loading">Loading agents...</div>
+            </div>
+        </div>
+
+        <!-- Knowledge Page -->
+        <div id="knowledge-page" class="page">
+            <div class="page-header">
+                <h2>Knowledge Base</h2>
+                <button class="btn btn-primary" id="save-knowledge-btn">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+            
+            <div class="knowledge-tabs">
+                <button class="tab-btn active" data-tab="products">Products</button>
+                <button class="tab-btn" data-tab="faq">FAQ</button>
+                <button class="tab-btn" data-tab="business">Business Info</button>
+            </div>
+            
+            <div class="tab-content">
+                <div id="products-tab" class="tab-pane active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Products Management</h3>
+                            <button class="btn btn-sm btn-primary" id="add-product-btn">
+                                <i class="fas fa-plus"></i>
+                                Add Product
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="products-list">
+                                <div class="loading">Loading products...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="faq-tab" class="tab-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>FAQ Management</h3>
+                            <button class="btn btn-sm btn-primary" id="add-faq-btn">
+                                <i class="fas fa-plus"></i>
+                                Add FAQ
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="faq-list">
+                                <div class="loading">Loading FAQ...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="business-tab" class="tab-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Business Information</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="business-form">
+                                <div class="loading">Loading business info...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="analytics-page" class="page">
+            <div class="page-header">
+                <h2>Analytics</h2>
+                <select id="analytics-period">
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                </select>
+            </div>
+            
+            <div class="analytics-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Daily Messages</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="messages-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Performance Metrics</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="performance-metrics">
+                            <div class="loading">Loading metrics...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

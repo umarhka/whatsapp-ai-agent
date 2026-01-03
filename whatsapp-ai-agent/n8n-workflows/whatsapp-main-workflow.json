@@ -1,0 +1,288 @@
+{
+  "name": "WhatsApp AI Agent - Main Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-whatsapp",
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "whatsapp-incoming"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "filter-group-messages",
+              "leftValue": "={{ $json.isGroup }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equal"
+              }
+            },
+            {
+              "id": "filter-bot-messages", 
+              "leftValue": "={{ $json.fromMe }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equal"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "message-filter",
+      "name": "Message Filter",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Rate Limiting Logic\nconst sender = $input.first().json.from;\nconst message = $input.first().json.body;\nconst timestamp = Date.now();\n\n// Get last message time from memory (simplified)\nconst lastMessageKey = `last_msg_${sender}`;\nconst lastMessageTime = $workflow.getStaticData('global')[lastMessageKey] || 0;\n\n// Rate limit: 1 message per 30 seconds\nconst rateLimitMs = 30 * 1000;\nif (timestamp - lastMessageTime < rateLimitMs) {\n  return [{ json: { skip: true, reason: 'rate_limited' } }];\n}\n\n// Update last message time\n$workflow.getStaticData('global')[lastMessageKey] = timestamp;\n\n// Check for escalation keywords\nconst escalationKeywords = ['manusia', 'komplain', 'tidak puas', 'bicara dengan cs', 'human'];\nconst needsHuman = escalationKeywords.some(keyword => \n  message.toLowerCase().includes(keyword.toLowerCase())\n);\n\nreturn [{\n  json: {\n    sender,\n    message,\n    timestamp,\n    needsHuman,\n    skip: false\n  }\n}];"
+      },
+      "id": "rate-limiter",
+      "name": "Rate Limiter & Escalation Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "check-skip",
+              "leftValue": "={{ $json.skip }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equal"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "skip-check",
+      "name": "Skip Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "needs-human",
+              "leftValue": "={{ $json.needsHuman }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equal"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "human-check",
+      "name": "Human Handoff Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1120, 300]
+    },
+    {
+      "parameters": {
+        "model": "gemini-pro",
+        "prompt": "=Kamu adalah AI customer service yang ramah dan profesional.\n\nKnowledge Base:\n- Produk A: Harga Rp 100.000, Stok tersedia\n- Produk B: Harga Rp 150.000, Stok habis\n- Jam operasional: 08:00-17:00 WIB\n- Kontak CS: 0812-3456-7890\n\nPertanyaan customer: {{ $json.message }}\n\nJawab dengan:\n1. Ramah dan profesional\n2. Maksimal 2 paragraf\n3. Jika tidak tahu, arahkan ke CS manusia\n4. Selalu akhiri dengan \"Ada yang bisa saya bantu lagi?\"\n\nJawaban:",
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 200
+        }
+      },
+      "id": "gemini-ai",
+      "name": "Gemini AI Processing",
+      "type": "n8n-nodes-base.googleGemini",
+      "typeVersion": 1,
+      "position": [1340, 200],
+      "credentials": {
+        "googleGeminiApi": {
+          "id": "gemini-credential",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Human handoff logic\nconst sender = $input.first().json.sender;\nconst message = $input.first().json.message;\n\n// Set human needed flag\n$workflow.getStaticData('global')[`human_needed_${sender}`] = true;\n\n// Prepare handoff message\nconst handoffMessage = `Terima kasih atas pertanyaan Anda. Saya akan menghubungkan Anda dengan customer service kami yang akan membantu lebih lanjut.\n\nMohon tunggu sebentar, CS kami akan segera merespon.\n\nJam operasional CS: 08:00-17:00 WIB\nUntuk urgent: 0812-3456-7890`;\n\nreturn [{\n  json: {\n    sender,\n    message: handoffMessage,\n    isHandoff: true\n  }\n}];"
+      },
+      "id": "human-handoff",
+      "name": "Human Handoff Logic",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/send-message",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"to\": \"{{ $json.sender }}\",\n  \"message\": \"{{ $json.message || $json.response }}\"\n}",
+        "options": {}
+      },
+      "id": "send-whatsapp",
+      "name": "Send WhatsApp Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1560, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=OK"
+      },
+      "id": "webhook-response",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1780, 300]
+    }
+  ],
+  "connections": {
+    "WhatsApp Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message Filter": {
+      "main": [
+        [
+          {
+            "node": "Rate Limiter & Escalation Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate Limiter & Escalation Check": {
+      "main": [
+        [
+          {
+            "node": "Skip Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip Check": {
+      "main": [
+        [
+          {
+            "node": "Human Handoff Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human Handoff Check": {
+      "main": [
+        [
+          {
+            "node": "Gemini AI Processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Human Handoff Logic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini AI Processing": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human Handoff Logic": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Response": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": {},
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "1"
+}

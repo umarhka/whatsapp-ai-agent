@@ -1,0 +1,57 @@
+{
+  "business": {
+    "name": "Toko Serbaguna",
+    "description": "Toko online terpercaya dengan berbagai produk berkualitas",
+    "contact": {
+      "phone": "0812-3456-7890",
+      "email": "info@tokoserbaguna.com",
+      "address": "Jakarta, Indonesia"
+    },
+    "operating_hours": {
+      "weekdays": "08:00 - 17:00 WIB",
+      "weekend": "09:00 - 15:00 WIB"
+    },
+    "payment_methods": [
+      "Transfer Bank (BCA, Mandiri, BRI, BNI)",
+      "E-wallet (GoPay, OVO, DANA, ShopeePay)",
+      "COD (Cash on Delivery) - Jakarta only"
+    ],
+    "shipping": {
+      "jakarta": "Rp 10.000",
+      "java": "Rp 15.000 - 25.000",
+      "outside_java": "Rp 25.000 - 50.000",
+      "free_shipping_minimum": 200000
+    }
+  },
+  "products": [
+    {
+      "name": "Sepatu Sneakers Premium",
+      "price": 299000,
+      "stock": 15,
+      "category": "Footwear",
+      "description": "Sepatu sneakers premium dengan bahan berkualitas tinggi"
+    },
+    {
+      "name": "Tas Ransel Laptop",
+      "price": 199000,
+      "stock": 8,
+      "category": "Bags",
+      "description": "Tas ransel dengan kompartemen khusus laptop hingga 15 inci"
+    },
+    {
+      "name": "Kaos Polo Pria",
+      "price": 89000,
+      "stock": 25,
+      "category": "Clothing",
+      "description": "Kaos polo pria dengan bahan cotton combed 30s"
+    },
+    {
+      "name": "Jam Tangan Digital Sport",
+      "price": 159000,
+      "stock": 0,
+      "category": "Accessories",
+      "description": "Jam tangan digital dengan fitur stopwatch dan tahan air",
+      "status": "out_of_stock"
+    }
+  ]
+}
